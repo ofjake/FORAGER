@@ -1,5 +1,4 @@
-# FORAGER
-# **[FORAGER](https://jakermiller.com/Forager/))** 
+# **[FORAGER](https://jakermiller.com/Forager)** 
 simple stock picker strategy.
 A lightweight, zero-framework web dashboard and automation script that tracks top-performing stocks across the **Nasdaq-100** and **S&P 500**, displays bi-weekly rotation alerts, calculates share-basket totals, and prints cleanly as a one-page landscape PDF snapshot.
 

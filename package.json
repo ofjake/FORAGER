@@ -1,0 +1,12 @@
+{
+  "name": "forager",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bi-weekly Nasdaq-100 and S&P 500 momentum picker and 3-column dashboard",
+  "scripts": {
+    "pick": "node picker.js"
+  },
+  "dependencies": {
+    "yahoo-finance2": "^2.13.0"
+  }
+}

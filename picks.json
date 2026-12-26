@@ -1,0 +1,60 @@
+{
+  "updated": "2026-12-23T20:00:00.000Z",
+  "action": "Action: Hold current Nasdaq-100 positions.",
+  "picks": [
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA Corp.",
+      "sector": "Semiconductors",
+      "price": 148.5,
+      "price2Y": 48.85,
+      "pctReturn": 64.2
+    },
+    {
+      "ticker": "APP",
+      "name": "AppLovin Corp.",
+      "sector": "Software",
+      "price": 324.1,
+      "price2Y": 39.2,
+      "pctReturn": 58.75
+    }
+  ],
+  "sp500": {
+    "oneYear": [
+      {
+        "ticker": "MRNA",
+        "name": "Moderna, Inc.",
+        "sector": "Health Care",
+        "price": 298.4,
+        "price2Y": 41.75,
+        "pctReturn": 614.36
+      },
+      {
+        "ticker": "SNDK",
+        "name": "SanDisk Corporation",
+        "sector": "Information Technology",
+        "price": 142.85,
+        "price2Y": 49.8,
+        "pctReturn": 186.55
+      }
+    ],
+    "ytd": [
+      {
+        "ticker": "MRNA",
+        "name": "Moderna, Inc.",
+        "sector": "Health Care",
+        "price": 298.4,
+        "price2Y": 41.75,
+        "pctReturn": 745.41
+      },
+      {
+        "ticker": "SNDK",
+        "name": "SanDisk Corporation",
+        "sector": "Information Technology",
+        "price": 142.85,
+        "price2Y": 49.8,
+        "pctReturn": 190.98
+      }
+    ]
+  }
+}

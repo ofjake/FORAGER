@@ -26,12 +26,12 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  --space-1: 3px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 22px;
   --transition: 160ms ease;
 }
 
@@ -90,17 +90,18 @@ body ::selection {
 /* Page frame */
 
 body > div:first-of-type {
-  width: min(calc(100% - 48px), 1280px);
-  max-width: 1280px;
+  width: min(calc(100% - 32px), 1440px);
+  max-width: 1440px;
   margin-inline: auto;
-  padding: 32px 0 48px;
+  padding: 18px 0 28px;
 }
 
 body > div:first-of-type > header {
   position: relative;
   align-items: center;
-  gap: var(--space-5);
-  padding: 0 0 var(--space-5);
+  gap: var(--space-4);
+  padding: 0;
+  margin-bottom: 12px;
 }
 
 body > div:first-of-type > header > div:first-child {
@@ -168,8 +169,7 @@ body > div:first-of-type > header h1 {
 
 /* Header controls */
 
-#simulateBtn,
-#configBtn {
+#simulateBtn {
   min-height: 36px;
   padding: 8px 14px;
   border-radius: var(--radius-md);
@@ -201,17 +201,6 @@ body > div:first-of-type > header h1 {
   color: #efc85d;
 }
 
-#configBtn {
-  border: 1px solid var(--primary);
-  background: var(--primary);
-  color: #fff;
-}
-
-#configBtn:hover {
-  border-color: var(--primary-hover);
-  background: var(--primary-hover);
-}
-
 /* Dashboard panels */
 
 body > div:first-of-type > main.grid {
@@ -231,9 +220,9 @@ body > div:first-of-type > main.grid > section {
 }
 
 body > div:first-of-type > main.grid > section > div:first-child {
-  min-height: 60px;
-  margin-bottom: var(--space-5);
-  gap: var(--space-4);
+  min-height: 48px;
+  margin-bottom: var(--space-3);
+  gap: var(--space-3);
 }
 
 body > div:first-of-type > main.grid > section h2 {
@@ -258,7 +247,7 @@ body > div:first-of-type > main.grid > section h2 + span[class*="emerald"] {
   color: var(--ink-muted);
 }
 
-body > div:first-of-type > main.grid > section:nth-child(2) h2 + span {
+body > div:first-of-type > main.grid > section:nth-child(1) h2 + span {
   border-color: rgba(52, 184, 198, 0.32);
   background: rgba(52, 184, 198, 0.12);
   color: #77dce5;
@@ -281,16 +270,16 @@ body > div:first-of-type > main.grid > section p.text-xs {
 /* Status and segmented controls */
 
 #actionBanner,
-body > div:first-of-type > main.grid > section:nth-child(2) > div:nth-child(2) {
-  min-height: 44px;
-  margin-bottom: var(--space-5);
+body > div:first-of-type > main.grid > section:nth-child(1) > div:nth-child(2) {
+  min-height: 36px;
+  margin-bottom: var(--space-3);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  padding: 10px 12px;
+  padding: 8px 10px;
   background: var(--surface-2);
 }
 
-body > div:first-of-type > main.grid > section:nth-child(2) > div:nth-child(2) > span {
+body > div:first-of-type > main.grid > section:nth-child(1) > div:nth-child(2) > span {
   background: var(--secondary);
 }
 
@@ -371,8 +360,8 @@ button.qty-btn[class*="bg-emerald-600"] {
 #spCards .card-hover {
   position: relative;
   overflow: hidden;
-  min-height: 226px;
-  padding: var(--space-5);
+  min-height: 184px;
+  padding: 14px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   background: var(--surface-2);
@@ -410,8 +399,8 @@ button.qty-btn[class*="bg-emerald-600"] {
 
 #nasdaqCards .card-hover > div:last-child,
 #spCards .card-hover > div:last-child {
-  padding-top: var(--space-4);
-  margin-top: var(--space-5);
+  padding-top: 10px;
+  margin-top: 12px;
   border-top-color: var(--hairline);
 }
 
@@ -577,103 +566,23 @@ body > div:first-of-type > footer code {
   font-family: var(--font-mono);
 }
 
-/* Modal */
+/* Responsive layout — mobile styles strictly below 640px; full 3-column desktop at 960px+ */
 
-#configModal {
-  background: rgba(1, 1, 2, 0.88);
-  backdrop-filter: blur(8px);
-}
-
-#configModal.hidden {
-  display: none;
-}
-
-#configModal.flex {
-  display: flex;
-}
-
-#configModal > div {
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-xl);
-  background: var(--surface-1);
-  box-shadow: none;
-}
-
-#configModal > div > div:first-child,
-#configModal > div > div:nth-child(2) {
-  border-bottom-color: var(--hairline);
-  background: var(--surface-1);
-}
-
-#tabJson,
-#tabScript {
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-}
-
-#tabJson[class*="border-sky"],
-#tabScript[class*="border-sky"] {
-  border-bottom-color: var(--primary);
-  color: #9da6ff;
-  background: transparent;
-}
-
-#copyBtn {
-  border: 1px solid var(--hairline);
-  background: var(--surface-2);
-}
-
-#copyBtn:hover {
-  border-color: var(--hairline-strong);
-  background: var(--surface-3);
-}
-
-#codePreview {
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.65;
-  letter-spacing: 0;
-  tab-size: 2;
-}
-
-/* Responsive layout */
-
-@media (min-width: 680px) {
+@media (min-width: 481px) {
   #nasdaqCards,
   #spCards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 960px) {
+/* Tablet range (641px–959px): keep controls inline, 2-up index row + Totals row */
+@media (min-width: 641px) and (max-width: 959px) {
   body > div:first-of-type > header > div:first-child {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  body > div:first-of-type > header > div:last-child {
-    margin-left: auto;
+    padding-left: calc(var(--space-5) + 1px);
   }
 
   body > div:first-of-type > main.grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (max-width: 959px) {
-    body > div:first-of-type > header {
-      flex-direction: column;
-    }
-
-    body > div:first-of-type > header > div:first-child,
-    body > div:first-of-type > header > div:last-child {
-      width: 100%;
-      justify-content: center;
-    }
-
-    body > div:first-of-type > header > div:last-child {
-      margin-left: 0;
-    }
   }
 
   body > div:first-of-type > main.grid > section:nth-child(3) {
@@ -690,7 +599,23 @@ body > div:first-of-type > footer code {
   }
 }
 
-@media (min-width: 1240px) {
+/* Desktop (960px+): always show full 3-column layout and centered wordmark header */
+@media (min-width: 960px) {
+  body > div:first-of-type > header {
+    flex-direction: row;
+  }
+
+  body > div:first-of-type > header > div:first-child {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-left: 0;
+  }
+
+  body > div:first-of-type > header > div:last-child {
+    margin-left: auto;
+  }
+
   body > div:first-of-type > main.grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -701,6 +626,7 @@ body > div:first-of-type > footer code {
 
   body > div:first-of-type > main.grid > section:nth-child(3) > div:nth-child(2) {
     display: flex;
+    flex-direction: column;
   }
 
   body > div:first-of-type > main.grid > section:nth-child(3) > div:nth-child(2) > div:nth-child(2) {
@@ -708,29 +634,60 @@ body > div:first-of-type > footer code {
   }
 }
 
-@media (max-width: 679px) {
+/* Mobile only (<= 640px) */
+@media (max-width: 640px) {
   body > div:first-of-type {
-    width: min(calc(100% - 24px), 1280px);
-    padding-top: 20px;
+    width: min(calc(100% - 20px), 100%);
+    padding: 14px 0 24px;
   }
 
   body > div:first-of-type > header {
-    padding-bottom: var(--space-4);
-    margin-bottom: var(--space-4);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 10px;
   }
 
-  body > div:first-of-type > header h1 {
-    font-size: 1.45rem;
+  body > div:first-of-type > header > div:first-child {
+    width: auto;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    padding-left: calc(var(--space-4) + 1px);
+  }
+
+  body > div:first-of-type > header > div:first-child > div:first-child {
+    align-self: center;
   }
 
   body > div:first-of-type > header > div:last-child {
-    width: 100%;
+    width: auto;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
 
-  #simulateBtn,
-  #configBtn {
-    flex: 1 1 160px;
-    justify-content: center;
+  body > div:first-of-type > header h1 {
+    font-size: 1.65rem;
+    line-height: 1;
+  }
+
+  #sourceBadge {
+    font-size: 0.5625rem;
+    padding: 3px 7px;
+    white-space: nowrap;
+  }
+
+  #simulateBtn {
+    min-height: 30px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    flex: 0 0 auto;
   }
 
   body > div:first-of-type > main.grid > section {
@@ -744,15 +701,7 @@ body > div:first-of-type > footer code {
 
   #nasdaqCards .card-hover,
   #spCards .card-hover {
-    min-height: 218px;
-  }
-
-  #configModal {
-    padding: 12px;
-  }
-
-  #configModal > div {
-    max-height: 92vh;
+    min-height: 170px;
   }
 }
 
@@ -764,5 +713,106 @@ body > div:first-of-type > footer code {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* One-page landscape PDF export */
+
+@media print {
+  @page {
+    size: letter landscape;
+    margin: 0.35in;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html.dark,
+  body.min-h-screen {
+    background: var(--canvas) !important;
+    color: var(--ink) !important;
+    min-height: auto !important;
+    margin: 0 !important;
+  }
+
+  body > div:first-of-type {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  body > div:first-of-type > header {
+    justify-content: center !important;
+    padding-bottom: 14px !important;
+    margin-bottom: 14px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body > div:first-of-type > header > div:first-child {
+    position: static !important;
+    transform: none !important;
+  }
+
+  #sourceBadge,
+  #simulateBtn,
+  [role="group"],
+  #statusPing {
+    display: none !important;
+  }
+
+  body > div:first-of-type > main.grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body > div:first-of-type > main.grid > section {
+    padding: 14px !important;
+    background: var(--surface-1) !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body > div:first-of-type > main.grid > section:nth-child(3) {
+    grid-column: auto !important;
+  }
+
+  body > div:first-of-type > main.grid > section:nth-child(3) > div:nth-child(2) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  #nasdaqCards,
+  #spCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #nasdaqCards .card-hover,
+  #spCards .card-hover {
+    min-height: 190px !important;
+    padding: 12px !important;
+    transform: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body > div:first-of-type > footer {
+    margin-top: 12px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
